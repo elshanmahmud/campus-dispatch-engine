@@ -32,3 +32,16 @@ class PackageBST:
                     current.right=new_node
                     return True
                 current=current.right
+
+    def find(self, pack_id):
+        current=self.root
+
+        while current is not None:
+            if pack_id==current.pack_id:
+                return current
+            elif pack_id<current.pack_id:
+                current=current.left
+            else:
+                current=current.right
+
+        return None
