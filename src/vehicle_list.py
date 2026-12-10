@@ -21,12 +21,14 @@ class VehicleList:
         current = self.head
 
         while current is not None:
-            if current.vehicle_id == new_vehicle.vehicle_id:
+            if current.vehicle_id == vehicle_id:
                 return False
-            current = current.next
 
-        current.next = new_vehicle
-        return True
+            if current.next is None:
+                current.next=new_vehicle
+                return True
+            
+            current = current.next
 
     def find(self, vehicle_id):
         current = self.head
@@ -35,3 +37,36 @@ class VehicleList:
                 return current
             current = current.next
         return None
+
+    def update(self, vehicle_id, new_status):
+        if new_status not in ["available", "busy"]:
+            return False
+        current = self.head
+        while current is not None:
+            if current.vehicle_id == vehicle_id:
+                current.status = new_status
+                return True
+            current = current.next
+        return False
+
+    def delete(self, vehicle_id):
+        if self.head is None:
+            return False
+        if self.head.vehicle_id==vehicle_id:
+            if self.head.status=="busy":
+                return False
+            self.head=self.head.next
+            return True
+        
+        previous = self.head
+        current = self.head.next
+
+        while current is not None:
+            if current.vehicle_id == vehicle_id:
+                if current.status=="busy":
+                    return False
+                previous.next=current.next
+                return True
+            previous=current
+            current = current.next
+        return False

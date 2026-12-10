@@ -11,22 +11,18 @@ class PackageBST:
 
     def insert(self, pack_id, destination):
         new_node=Package(pack_id, destination)
-
         if self.root is None:
             self.root=new_node
             return True
-
         current = self.root
         while True:
             if pack_id==current.pack_id:
                 return False
-            
             elif pack_id < current.pack_id:
                 if current.left is None:
                     current.left=new_node
                     return True
                 current=current.left
-
             else:
                 if current.right is None:
                     current.right=new_node
@@ -35,7 +31,6 @@ class PackageBST:
 
     def find(self, pack_id):
         current=self.root
-
         while current is not None:
             if pack_id==current.pack_id:
                 return current
@@ -43,7 +38,6 @@ class PackageBST:
                 current=current.left
             else:
                 current=current.right
-
         return None
 
     def _delete(self, pack_id, node):
@@ -52,10 +46,8 @@ class PackageBST:
 
         if pack_id < node.pack_id:
             node.left, deleted = self._delete(pack_id, node.left)
-
         elif pack_id > node.pack_id:
             node.right, deleted = self._delete(pack_id, node.right)
-
         else:
             if node.left is None and node.right is None:
                 return None, True #remove connection to the node and successful deletion
