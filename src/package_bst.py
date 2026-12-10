@@ -64,17 +64,32 @@ class PackageBST:
             elif node.right is None:
                 return node.left, True
             else:
-                successor = _find_min(node.right)
+                successor = self._find_min(node.right)
                 node.pack_id=successor.pack_id
                 node.destination=successor.destination
-
                 node.right,_=self._delete(successor.pack_id, node.right)
-
                 return node, True
+        return node, deleted
 
-            return node, deleted
+    def _find_min(self, node):
+        while node.left is not None:
+            node = node.left
+        return node
 
-        def _find_min(self, node):
-            while node.left is not None:
-                node = node.left
-            return node
+    def delete(self, pack_id):
+        self.root, deleted = self._delete(pack_id, self.root)
+        return deleted
+
+    def display(self):
+        if self.root is None:
+            print("Package index is empty")
+        else:
+            self._traverse(self.root)
+
+    def _traverse(self, node):
+        if node is None:
+            return False
+        self._traverse(node.left)
+        print("Package ID: ", node.pack_id)
+        print("Destination: ", node.destination)
+        self._traverse(node.right)
