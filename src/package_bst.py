@@ -45,3 +45,36 @@ class PackageBST:
                 current=current.right
 
         return None
+
+    def _delete(self, pack_id, node):
+        if node is None:
+            return False
+
+        if pack_id < node.pack_id:
+            node.left, deleted = self._delete(pack_id, node.left)
+
+        elif pack_id > node.pack_id:
+            node.right, deleted = self._delete(pack_id, node.right)
+
+        else:
+            if node.left is None and node.right is None:
+                return None, True #remove connection to the node and successful deletion
+            elif node.left is None:
+                return node.right, True
+            elif node.right is None:
+                return node.left, True
+            else:
+                successor = _find_min(node.right)
+                node.pack_id=successor.pack_id
+                node.destination=successor.destination
+
+                node.right,_=self._delete(successor.pack_id, node.right)
+
+                return node, True
+
+            return node, deleted
+
+        def _find_min(self, node):
+            while node.left is not None:
+                node = node.left
+            return node
