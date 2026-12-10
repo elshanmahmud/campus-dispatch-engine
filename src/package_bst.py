@@ -48,7 +48,7 @@ class PackageBST:
 
     def _delete(self, pack_id, node):
         if node is None:
-            return False
+            return None, False
 
         if pack_id < node.pack_id:
             node.left, deleted = self._delete(pack_id, node.left)

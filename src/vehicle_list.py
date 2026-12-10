@@ -28,4 +28,10 @@ class VehicleList:
         current.next = new_vehicle
         return True
 
-    
+    def find(self, vehicle_id):
+        current = self.head
+        while current is not None:
+            if current.vehicle_id == vehicle_id:
+                return current
+            current = current.next
+        return None
