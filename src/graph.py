@@ -2,8 +2,8 @@
 import heapq
 from typing import Dict, List, Optional, Tuple
 
-class GraphError:
-    pass
+class GraphError(Exception):
+    ...
 
 class Graph:
     def __init__(self,directed: bool = False):
@@ -42,5 +42,45 @@ class Graph:
         return list(self._adj[vertex_id])
     
     def shortest_path(self, start: str, goal: str):
-        pass
+        if start not in self._adj:
+            raise GraphError(f"Start vertex '{start}' does not exist.")
+        if goal not in self._adj:
+            raise GraphError(f"Goal vertex '{goal}' does not exist.")
+
+        if start == goal:
+            return ([start], 0)
+
+        dist: Dict[str, int] = {v: float("inf") for v in self._adj}
+        parent: Dict[str, Optional[str]] = {v: None for v in self._adj}
+        dist[start] = 0
+
+        pq: List[Tuple[int, str]] = [(0, start)]
+
+        while pq:
+            current_dist, current_vertex = heapq.heappop(pq)
+
+            if current_vertex == goal:
+                break
+
+            if current_dist > dist[current_vertex]:
+                continue
+
+            for neighbor, weight in self._adj[current_vertex]:
+                new_dist = current_dist + weight
+                if new_dist < dist[neighbor]:
+                    dist[neighbor] = new_dist
+                    parent[neighbor] = current_vertex
+                    heapq.heappush(pq, (new_dist, neighbor))
+
+        if dist[goal] == float("inf"):
+            return None
+
+        path: List[str] = []
+        curr: Optional[str] = goal
+        while curr is not None:
+            path.append(curr)
+            curr = parent[curr]
+        path.reverse()
+
+        return (path, dist[goal])
 
