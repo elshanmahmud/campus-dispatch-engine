@@ -70,3 +70,17 @@ class VehicleList:
             previous=current
             current = current.next
         return False
+
+    def display(self):
+        current = self.head
+        if current is None:
+            print("No vehicle exists")
+            return
+
+        while current is not None:
+            print("Vehicle ID:", current.vehicle_id)
+            print("Location:", current.location)
+            print("Routine capability:", current.routine_capable)
+            print("Emergency capability:", current.emergency_capable)
+            print("Status:", current.status)
+            current=current.next
