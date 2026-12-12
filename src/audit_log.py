@@ -17,10 +17,10 @@ class AuditLog:
         if self.head is None:
             self.head=new_event
             self.tail=new_event
-        
-        self.tail.next=new_event
-        new_event.prev=self.tail
-        self.tail=new_event
+        else:
+            self.tail.next=new_event
+            new_event.prev=self.tail
+            self.tail=new_event
         return new_event.event_counter
 
     def display_log(self):
