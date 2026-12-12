@@ -68,7 +68,9 @@ class PackageBST:
             node = node.left
         return node
 
-    def delete(self, pack_id):
+    def delete(self, pack_id, is_referenced):
+        if is_referenced(pack_id):
+            return False
         self.root, deleted = self._delete(pack_id, self.root)
         return deleted
 
