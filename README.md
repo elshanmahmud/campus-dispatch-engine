@@ -9,21 +9,36 @@
 | Leyla Khanaliyeva | 17147 | Package BST, vehicle linked list, audit log implementation, testing, and integration support |
 | Nəbati Hidayətov | 23926 | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
 
-## Run
+## Build and Run
 
+The application runs directly using Python.
 Use Python 3.10 or newer. Run from the project folder. No build or dependencies are needed.
 
 **Windows**
 
-```console
+Run the reference example:
+
+```bash
 python -m src.cli examples/reference.txt
+```
+
+Start the application interactively:
+
+```bash
 python -m src.cli
 ```
 
 **macOS / Linux**
 
-```console
+Run the reference example:
+
+```bash
 python3 -m src.cli examples/reference.txt
+```
+
+Start the application interactively:
+
+```bash
 python3 -m src.cli
 ```
 
@@ -62,21 +77,24 @@ The eligible vehicle with the lowest route cost wins. Ties go to the lowest vehi
 
 ## Tests
 
+Tests are implemented using Python's built-in `unittest` framework.
+
+Run all tests from the project root directory.
+
 **Windows**
 
-```console
+```bash
 python -m unittest discover -s tests -p "test_*.py" -v
-python -m tests.cli_test
-python -m tests.graph_test
 ```
 
 **macOS / Linux**
 
-```console
+```bash
 python3 -m unittest discover -s tests -p "test_*.py" -v
-python3 -m tests.cli_test
-python3 -m tests.graph_test
 ```
+
+## Claimed Bonus Features
+
 ## Bonus B-2
 
 **Windows**
