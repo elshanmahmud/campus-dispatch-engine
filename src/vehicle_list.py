@@ -11,6 +11,12 @@ class VehicleList:
     def __init__(self):
         self.head=None
 
+    def __iter__(self):
+        current = self.head
+        while current is not None:
+            yield current
+            current = current.next
+
     def insert(self, vehicle_id, location, routine_capable, emergency_capable):
         new_vehicle = Vehicle(vehicle_id, location, routine_capable, emergency_capable)
 
