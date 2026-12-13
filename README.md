@@ -5,8 +5,8 @@
 | Name | Student ID | Part |
 | --- | --- | --- |
 | Elshan Mahmudov | 23298 | Initial CLI, graph implementation, Dijkstra's algorithm, routing, and graph-side road closures |
-| Meray Mustafayeva | 16954 | [Routine FIFO queue, emergency priority queue using a binary heap, and request queue management] |
-| [Leyla Khanaliyeva] | 17147 | [Package BST, vehicle linked list, audit log implementation, testing, and integration support] |
+| Meray Mustafayeva | 16954 | Routine FIFO queue, emergency priority queue using a binary heap, and request queue management |
+| Leyla Khanaliyeva | 17147 | Package BST, vehicle linked list, audit log implementation, testing, and integration support |
 | Nəbati Hidayətov | 23926 | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
 
 ## Run
