@@ -4,17 +4,27 @@
 
 | Name | Student ID | Part |
 | --- | --- | --- |
-| [Name] | [ID] | Initial CLI, graph, routing, and graph-side road closures |
-| [Name] | [ID] | [Add contribution] |
-| Nəbati Hidayətov | [ID] | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
+| [Elshan Mahmudov] | [23298] | Initial CLI, graph implementation, Dijkstra's algorithm, routing, and graph-side road closures |
+| [Meray Mustafayeva] | [16954] | [Routine FIFO queue, emergency priority queue using a binary heap, and request queue management] |
+| [Leyla Khanaliyeva] | [17147] | [Package BST, vehicle linked list, audit log implementation, testing, and integration support] |
+| Nəbati Hidayətov | [23926] | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
 
 ## Run
 
 Use Python 3.10 or newer. Run from the project folder. No build or dependencies are needed.
 
+**Windows**
+
 ```console
 python -m src.cli examples/reference.txt
 python -m src.cli
+```
+
+**macOS / Linux**
+
+```console
+python3 -m src.cli examples/reference.txt
+python3 -m src.cli
 ```
 
 The sample sends `V1` to `E1` by `A -> B -> C -> D` at cost 7. After completion, `V1` is free at `D` and `R1` is still pending. Run without a filename to enter commands yourself.
@@ -52,16 +62,33 @@ The eligible vehicle with the lowest route cost wins. Ties go to the lowest vehi
 
 ## Tests
 
+**Windows**
+
 ```console
 python -m unittest discover -s tests -p "test_*.py" -v
 python -m tests.cli_test
 python -m tests.graph_test
 ```
 
+**macOS / Linux**
+
+```console
+python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m tests.cli_test
+python3 -m tests.graph_test
+```
 ## Bonus B-2
+
+**Windows**
 
 ```console
 python -m src.cli examples/road_closures.txt
+```
+
+**macOS / Linux**
+
+```console
+python3 -m src.cli examples/road_closures.txt
 ```
 
 The demo closes roads to raise the cost from 4 to 9, then makes the destination unreachable. Reopening a road brings the cost back to 4. Closures affect future routes and dispatches. Current assignments can still be completed.
