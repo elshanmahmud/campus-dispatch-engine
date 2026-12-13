@@ -4,10 +4,10 @@
 
 | Name | Student ID | Part |
 | --- | --- | --- |
-| [Elshan Mahmudov] | [23298] | Initial CLI, graph implementation, Dijkstra's algorithm, routing, and graph-side road closures |
-| [Meray Mustafayeva] | [16954] | [Routine FIFO queue, emergency priority queue using a binary heap, and request queue management] |
-| [Leyla Khanaliyeva] | [17147] | [Package BST, vehicle linked list, audit log implementation, testing, and integration support] |
-| Nəbati Hidayətov | [23926] | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
+| Elshan Mahmudov | 23298 | Initial CLI, graph implementation, Dijkstra's algorithm, routing, and graph-side road closures |
+| Meray Mustafayeva | 16954 | [Routine FIFO queue, emergency priority queue using a binary heap, and request queue management] |
+| [Leyla Khanaliyeva] | 17147 | [Package BST, vehicle linked list, audit log implementation, testing, and integration support] |
+| Nəbati Hidayətov | 23926 | Dispatcher, CLI and audit log integration, road-closure commands, tests, and README |
 
 ## Run
 
@@ -92,3 +92,19 @@ python3 -m src.cli examples/road_closures.txt
 ```
 
 The demo closes roads to raise the cost from 4 to 9, then makes the destination unreachable. Reopening a road brings the cost back to 4. Closures affect future routes and dispatches. Current assignments can still be completed.
+
+## Bonus B-4
+
+**Windows**
+
+```console
+python -m unittest tests.test_service_windows -v
+```
+
+**macOS / Linux**
+
+```console
+python3 -m unittest tests.test_service_windows -v
+```
+
+The demo implements the Greedy Service Windows algorithm to select the maximum number of non-overlapping service requests. Requests are sorted by finishing time, and the algorithm selects each compatible request whose start time is at or after the finishing time of the previously selected request.
