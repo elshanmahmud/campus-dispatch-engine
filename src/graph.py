@@ -1,5 +1,4 @@
-# will be replaced by our implemented heap later
-import heapq
+from src.min_heap import MinHeap
 from typing import Dict, List, Optional, Tuple
 
 class GraphError(Exception):
@@ -54,10 +53,11 @@ class Graph:
         parent: Dict[str, Optional[str]] = {v: None for v in self._adj}
         dist[start] = 0
 
-        pq: List[Tuple[int, str]] = [(0, start)]
+        pq = MinHeap()
+        pq.push((0, start))
 
-        while pq:
-            current_dist, current_vertex = heapq.heappop(pq)
+        while not pq.is_empty():
+            current_dist, current_vertex = pq.pop()
 
             if current_vertex == goal:
                 break
@@ -70,7 +70,7 @@ class Graph:
                 if new_dist < dist[neighbor]:
                     dist[neighbor] = new_dist
                     parent[neighbor] = current_vertex
-                    heapq.heappush(pq, (new_dist, neighbor))
+                    pq.push((new_dist, neighbor))
 
         if dist[goal] == float("inf"):
             return None
