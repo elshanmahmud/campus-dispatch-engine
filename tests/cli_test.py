@@ -1,4 +1,8 @@
-from cli import CommandInterface
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from src.cli import CommandInterface
 
 
 def run_tests():
