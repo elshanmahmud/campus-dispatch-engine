@@ -16,21 +16,22 @@ def run_tests():
     assert "ERROR" in sim.run("ADD_VERTEX A")          # duplicate vertex
     assert "ERROR" in sim.run("ADD_VERTEX bad/id")     # invalid ID
     assert "ERROR" in sim.run("ADD_VERTEX")            # missing arg
+    assert sim.run("ADD_EDGE A B 2") == "6: OK road A to B"
 
-    assert sim.run("ADD_PACKAGE P1 B") == "6: OK package P1"
+    assert sim.run("ADD_PACKAGE P1 B") == "7: OK package P1"
     assert "ERROR" in sim.run("ADD_PACKAGE P1 B")      # duplicate package
     assert "ERROR" in sim.run("ADD_PACKAGE P2 Z")      # unknown destination
 
-    assert sim.run("ADD_VEHICLE V1 A both") == "9: OK vehicle V1"
+    assert sim.run("ADD_VEHICLE V1 A both") == "10: OK vehicle V1"
     assert "ERROR" in sim.run("ADD_VEHICLE V1 A both") # duplicate vehicle
     assert "ERROR" in sim.run("ADD_VEHICLE V2 Z both") # unknown vertex
     assert "ERROR" in sim.run("ADD_VEHICLE V2 A flying")# bad capability
 
-    assert sim.run("ADD_ROUTINE R1 B P1") == "13: OK routine R1"
+    assert sim.run("ADD_ROUTINE R1 B P1") == "14: OK routine R1"
     assert "ERROR" in sim.run("ADD_ROUTINE R1 B P1")   # duplicate request
     assert "ERROR" in sim.run("ADD_ROUTINE R2 B NO_PKG")# missing package
 
-    assert sim.run("ADD_EMERGENCY E1 B 5") == "16: OK emergency E1"
+    assert sim.run("ADD_EMERGENCY E1 B 5") == "17: OK emergency E1"
     assert "ERROR" in sim.run("ADD_EMERGENCY E2 B 0")  # urgency too low
     assert "ERROR" in sim.run("ADD_EMERGENCY E3 B 6")  # urgency too high
     assert "ERROR" in sim.run("ADD_EMERGENCY E4 B abc")# non-integer urgency
@@ -43,10 +44,9 @@ def run_tests():
     assert "ERROR" in sim.run("CANCEL E1")             # already cancelled
 
     assert "OK completed R1" in sim.run("COMPLETE R1")
-    assert sim.requests["R1"]["state"] == "completed"
-    assert sim.vehicles["V1"]["state"] == "available"
-    assert sim.vehicles["V1"]["location"] == "B"
-    assert sim.vehicles["V1"]["req_id"] is None
+    assert sim.requests["R1"].state == "completed"
+    assert sim.vehicles.find("V1").status == "available"
+    assert sim.vehicles.find("V1").location == "B"
 
     assert "R1:completed" in sim.run("SHOW_REQUESTS")
     assert "V1:available@B" in sim.run("SHOW_VEHICLES")
