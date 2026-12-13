@@ -1,14 +1,14 @@
 from src.min_heap import MinHeap
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 class GraphError(Exception):
     ...
-
 class Graph:
-    def __init__(self,directed: bool = False):
+    def __init__(self, directed: bool = False):
         self.directed = directed
         self._adj: Dict[str, List[Tuple[str, int]]] = {}
-        # self._adj non-empty example 
+        self._closed_edges: Set[Tuple[str, str]] = set()
+        # self._adj non-empty example
         #{ "A": [("B", 2), ("C", 8)],
         #"B": [("A", 2), ("C", 3), ("D", 7)],
         #"C": [("B", 3), ("A", 8), ("D", 2)] }
@@ -40,6 +40,43 @@ class Graph:
             raise GraphError(f"Vertex '{vertex_id}' does not exist.")
         return list(self._adj[vertex_id])
     
+    def _has_edge(self, source: str, target: str) -> bool:
+        if source not in self._adj or target not in self._adj:
+            return False
+        return any(neighbor == target for neighbor, _ in self._adj[source])
+
+    def _is_edge_blocked(self, source: str, target: str) -> bool:
+        return (source, target) in self._closed_edges
+
+    def close_edge(self, source: str, target: str) -> None:
+        if source not in self._adj:
+            raise GraphError(f"Source vertex '{source}' does not exist.")
+        if target not in self._adj:
+            raise GraphError(f"Target vertex '{target}' does not exist.")
+        if not self._has_edge(source, target):
+            raise GraphError(f"Edge '{source} -> {target}' does not exist.")
+
+        self._closed_edges.add((source, target))
+        if not self.directed and self._has_edge(target, source):
+            self._closed_edges.add((target, source))
+
+    def reopen_edge(self, source: str, target: str) -> None:
+        if source not in self._adj:
+            raise GraphError(f"Source vertex '{source}' does not exist.")
+        if target not in self._adj:
+            raise GraphError(f"Target vertex '{target}' does not exist.")
+        if not self._has_edge(source, target):
+            raise GraphError(f"Edge '{source} -> {target}' does not exist.")
+
+        self._closed_edges.discard((source, target))
+        if not self.directed:
+            self._closed_edges.discard((target, source))
+
+    def is_edge_closed(self, source: str, target: str) -> bool:
+        if not self._has_edge(source, target):
+            raise GraphError(f"Edge '{source} -> {target}' does not exist.")
+        return (source, target) in self._closed_edges
+
     def shortest_path(self, start: str, goal: str):
         if start not in self._adj:
             raise GraphError(f"Start vertex '{start}' does not exist.")
@@ -66,6 +103,8 @@ class Graph:
                 continue
 
             for neighbor, weight in self._adj[current_vertex]:
+                if self._is_edge_blocked(current_vertex, neighbor):
+                    continue
                 new_dist = current_dist + weight
                 if new_dist < dist[neighbor]:
                     dist[neighbor] = new_dist
